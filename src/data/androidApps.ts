@@ -33,6 +33,12 @@ export interface AndroidAppPrivacy {
   effectiveDate: string;
   collectsPersonalData: boolean;
   dataCollected: CollectedData[];
+  /**
+   * What the app keeps on the device only, never sent anywhere. Listed so
+   * the policy does not claim the app stores nothing; when present, the
+   * "does not collect" wording drops the word "store".
+   */
+  storedOnDevice?: CollectedData[];
   permissions: AppPermission[];
   thirdPartyServices: ThirdPartyService[];
   showsAds: boolean;

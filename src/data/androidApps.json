@@ -463,5 +463,103 @@
       "childDirected": false,
       "dataDeletionNote": "Panam keeps your records in its own storage on your device and sends nothing to external servers. Deleting an entry removes it, and uninstalling the app removes everything it stored."
     }
+  },
+  {
+    "slug": "gearwise",
+    "name": "Gearwise",
+    "tagline": "Live OBD2 dashboard, fault codes in plain English, trips and fuel mileage",
+    "category": "Auto & Vehicles",
+    "tags": [
+      "Android",
+      "React Native",
+      "TypeScript",
+      "OBD2"
+    ],
+    "icon": "/apps/gearwise/icon.png",
+    "accent": "#2FD3A0",
+    "screenshots": [
+      "/apps/gearwise/1.jpg",
+      "/apps/gearwise/2.jpg",
+      "/apps/gearwise/3.jpg",
+      "/apps/gearwise/4.jpg",
+      "/apps/gearwise/5.jpg",
+      "/apps/gearwise/6.jpg"
+    ],
+    "playStoreUrl": null,
+    "packageId": "space.abhijithkm.gearwise",
+    "releaseYear": 2026,
+    "description": [
+      "Gearwise turns a cheap Bluetooth OBD2 scanner into a live dashboard for your car. Plug an ELM327 scanner into the port under the steering wheel and your phone shows speed, RPM, coolant temperature, engine load and more. When the check-engine light comes on, it tells you what the code means in plain English, not just the code.",
+      "It records every drive by itself: distance, time, fuel used and how smoothly you drove, with a safe and an eco score for each day and month. Log your fill-ups and it works out your real mileage and cost per kilometre. There is no account and nothing is uploaded, so your trips, fill-ups and readings stay on your phone."
+    ],
+    "features": [
+      "Live speed, RPM, coolant, intake air and engine load from an ELM327 Bluetooth scanner",
+      "Check-engine codes explained in plain English, with common causes",
+      "Every drive recorded automatically, even with the screen off",
+      "A safe and an eco driving score for every day and month",
+      "Real mileage and cost per kilometre from the fill-ups you log",
+      "A small speed bubble that floats over your maps and other apps",
+      "Opens by itself when your phone connects to your car stereo",
+      "Light and dark themes, or just follow your phone",
+      "No account, no cloud: everything stays on your phone"
+    ],
+    "tech": [
+      "React Native",
+      "TypeScript",
+      "Kotlin",
+      "SQLite",
+      "Bluetooth Classic"
+    ],
+    "privacy": {
+      "effectiveDate": "December 12, 2026",
+      "collectsPersonalData": false,
+      "dataCollected": [],
+      "storedOnDevice": [
+        {
+          "type": "Trips",
+          "purpose": "When each drive started and ended, its distance, fuel used and driving scores, and the speed and engine readings taken along the way, each with the GPS position where it was taken. Used to show your trip history, routes and scores."
+        },
+        {
+          "type": "Fill-ups",
+          "purpose": "The date, odometer reading, litres and price of each fill-up you log. Used to work out your mileage and cost per kilometre."
+        },
+        {
+          "type": "Settings",
+          "purpose": "Your choices, such as fuel type, tank size and theme, and the name and Bluetooth address of your scanner and of the car stereo you pick for auto start, so Gearwise can reconnect to them."
+        }
+      ],
+      "permissions": [
+        {
+          "name": "Nearby devices (Bluetooth)",
+          "reason": "Used to find and connect to your OBD2 scanner and, if you turn on auto start, to notice when the car stereo you picked connects. Gearwise does not use Bluetooth to work out where you are."
+        },
+        {
+          "name": "Location (precise)",
+          "reason": "Used only while a trip is recording, to note where each reading was taken so the trip has a route and an accurate distance. The positions are saved with the trip on your device and are never sent anywhere. Location is not used when no trip is recording."
+        },
+        {
+          "name": "Notifications",
+          "reason": "Used for the ongoing notification Android requires while Gearwise reads your scanner in the background. It shows whether the scanner is connected or a trip is recording."
+        },
+        {
+          "name": "Display over other apps",
+          "reason": "Used to show the small speed bubble over other apps while you drive, and to let Gearwise open itself when your car stereo connects. You can turn the bubble off in Settings."
+        },
+        {
+          "name": "Foreground service and keep awake",
+          "reason": "Keep the connection to your scanner running while the screen is off or you use another app, so a drive is recorded in full."
+        },
+        {
+          "name": "Internet",
+          "reason": "Included by the framework Gearwise is built on. Gearwise itself makes no network requests: nothing you record is uploaded, and the app works with no connection at all."
+        }
+      ],
+      "thirdPartyServices": [],
+      "showsAds": false,
+      "usesAnalytics": false,
+      "accountRequired": false,
+      "childDirected": false,
+      "dataDeletionNote": "Everything Gearwise records stays in its own storage on your device. Android backup is turned off for the app, so none of it is copied to your Google account. You can delete a fill-up from its edit screen. To remove everything, clear Gearwise's storage in Android settings (Apps › Gearwise › Storage › Clear storage) or uninstall the app. Because nothing is ever uploaded, there is no copy for us to delete."
+    }
   }
 ]

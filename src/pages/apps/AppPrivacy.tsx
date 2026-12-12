@@ -124,6 +124,28 @@ export default function AppPrivacy() {
                 policy.
               </p>
             </>
+          ) : p.storedOnDevice && p.storedOnDevice.length > 0 ? (
+            <>
+              <p>
+                {app.name} does <strong>not</strong> collect or share any
+                personal information. Nothing you record in the app is sent to
+                us or to anyone else, and you do not need to create an account.
+              </p>
+              <p>
+                To work, the app keeps the following on your device, and only
+                there:
+              </p>
+              <ul className="divide-y divide-surface-50/10 border-y border-surface-50/10">
+                {p.storedOnDevice.map((d) => (
+                  <li key={d.type} className="py-3">
+                    <span className="font-semibold text-surface-50">{d.type}</span>
+                    <p className="mt-1 text-sm text-surface-100/80">
+                      {d.purpose}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </>
           ) : (
             <p>
               {app.name} does <strong>not</strong> collect, store, or share any

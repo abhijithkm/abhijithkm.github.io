@@ -1,6 +1,6 @@
 # Project status: abhijithkm.github.io
 
-Last updated: Nov 11, 2026 (Motora live on Google Play). This file is the handoff: read it first when continuing on another machine or in a new chat.
+Last updated: Dec 20, 2026 (Gearwise live on Google Play). This file is the handoff: read it first when continuing on another machine or in a new chat.
 
 ## What this is
 
@@ -92,3 +92,4 @@ Known quirk: if one script chunk fails to load (seen once as a network error), t
 - Nov 10, 2026: opened and merged PR #2 (design A to `dev`), checked the live site on `abhijithkm.space`, updated this file through a PR.
 - Nov 11, 2026: Motora went live on Google Play; set its `playStoreUrl` in `androidApps.json`. Added Price Calculator, PregApp and Panam (all by Envisage Systems Inc on Play) with their icons and screenshots from the Play listings, so the site now shows 7 live apps. Fixed the stray empty segment in the apps list meta line when `releaseYear` is missing.
 - Dec 12, 2026: added Gearwise (OBD2 car app, `space.abhijithkm.gearwise`, not on Play yet so `playStoreUrl` is null) on branch `feature/gearwise`, with its icon and 6 framed Play screenshots. Its privacy policy was written from the app's source: no network requests, backup off, location only while a trip records. Added an optional `privacy.storedOnDevice` list to the schema; when set, the policy lists what stays on the device instead of saying the app stores nothing. Play privacy URL: `https://abhijithkm.space/apps/gearwise/privacy/`. Set `playStoreUrl` once the listing is live.
+- Dec 20, 2026: Gearwise went live on Google Play; set its `playStoreUrl` in `androidApps.json` on branch `feature/gearwise-live`, so the site now shows 8 live apps.

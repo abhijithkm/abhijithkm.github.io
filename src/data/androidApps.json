@@ -561,5 +561,78 @@
       "childDirected": false,
       "dataDeletionNote": "Everything Gearwise records stays in its own storage on your device. Android backup is turned off for the app, so none of it is copied to your Google account. You can delete a fill-up from its edit screen. To remove everything, clear Gearwise's storage in Android settings (Apps › Gearwise › Storage › Clear storage) or uninstall the app. Because nothing is ever uploaded, there is no copy for us to delete."
     }
+  },
+  {
+    "slug": "shopping-list",
+    "name": "Shopping List",
+    "tagline": "A simple offline shopping list with categories. No account, no ads.",
+    "category": "Productivity",
+    "tags": [
+      "Android",
+      "Kotlin",
+      "Jetpack Compose"
+    ],
+    "icon": "/apps/shopping-list/icon.png",
+    "accent": "#3DBE8E",
+    "screenshots": [
+      "/apps/shopping-list/1.jpg",
+      "/apps/shopping-list/2.jpg",
+      "/apps/shopping-list/3.jpg",
+      "/apps/shopping-list/4.jpg",
+      "/apps/shopping-list/5.jpg"
+    ],
+    "playStoreUrl": null,
+    "packageId": "space.abhijithkm.shoppinglist",
+    "releaseYear": 2026,
+    "description": [
+      "Shopping List is a simple list for the things you need to buy. Keep as many lists as you like (the weekly shop, a party, the hardware store), add items with an optional quantity, and tick them off as you shop. Everything lives on your phone: there is no account to make and nothing to sign in to.",
+      "Items sit under category headers such as Fruit & vegetables, Dairy & eggs, Bakery and Household, so you can pick things up section by section instead of zigzagging round the shop. You can add, rename and delete categories to fit how you shop, and a deleted category never loses items: they move to Other. The app works with no internet connection and cannot go online at all, because it does not ask for internet access. There are no ads, no tracking and no analytics."
+    ],
+    "features": [
+      "As many lists as you like: the weekly shop, a party, the hardware store",
+      "Add items with an optional quantity, such as 2 kg or 6",
+      "Items grouped under category headers, so you shop section by section",
+      "Tick items off as you go; ticked items drop to the bottom of their category",
+      "Swipe an item to delete it, or tap the pencil to change its name, quantity or category",
+      "Deleted something by mistake? Tap Undo",
+      "Uncheck everything for next week in one tap, or clear all ticked items",
+      "Your own categories: add, rename or delete them, and no item is ever lost",
+      "Light and dark themes that follow your phone",
+      "Works fully offline, with no account and no ads"
+    ],
+    "tech": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Material 3",
+      "Room",
+      "SQLite"
+    ],
+    "privacy": {
+      "effectiveDate": "December 22, 2026",
+      "collectsPersonalData": false,
+      "dataCollected": [],
+      "storedOnDevice": [
+        {
+          "type": "Shopping lists and items",
+          "purpose": "The name of each list, and each item's name, optional quantity and whether you have ticked it. Used to show your lists. Kept in a private database on your phone."
+        },
+        {
+          "type": "Categories",
+          "purpose": "The built-in categories and any you add or rename. Used to group the items in your lists. Kept in the same private database on your phone."
+        }
+      ],
+      "permissions": [
+        {
+          "name": "Internal app permission (added by Android's support library)",
+          "reason": "Android's AndroidX library adds one permission named after the app (DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION). Only Shopping List itself can hold it, and it gives no access to your data, your device or the network. The app requests no other permissions, not even internet access."
+        }
+      ],
+      "thirdPartyServices": [],
+      "showsAds": false,
+      "usesAnalytics": false,
+      "accountRequired": false,
+      "childDirected": false,
+      "dataDeletionNote": "Everything Shopping List keeps stays in its own private storage on your phone. Android backup is turned off for the app, so none of it is copied to your Google account. You can delete an item by swiping it away, and a list from the Lists screen. To remove everything at once, clear the app's storage in Android settings (Apps › Shopping List › Storage › Clear storage) or uninstall the app. Because nothing is ever uploaded, there is no copy for us to delete."
+    }
   }
 ]

@@ -489,17 +489,20 @@
     "packageId": "space.abhijithkm.gearwise",
     "releaseYear": 2026,
     "description": [
-      "Gearwise turns a cheap Bluetooth OBD2 scanner into a live dashboard for your car. Plug an ELM327 scanner into the port under the steering wheel and your phone shows speed, RPM, coolant temperature, engine load and more. When the check-engine light comes on, it tells you what the code means in plain English, not just the code.",
+      "Gearwise turns a cheap Bluetooth OBD2 scanner into a live dashboard for your car. Plug an ELM327 scanner into the port under the steering wheel and your phone shows speed, RPM, coolant temperature, engine load and more. Build your own pages of dials, numbers, bars and graphs, and set the limits that turn a reading yellow or red. When the check-engine light comes on, it tells you what the code means in plain English, not just the code.",
       "It records every drive by itself: distance, time, fuel used and how smoothly you drove, with a safe and an eco score for each day and month. Log your fill-ups and it works out your real mileage and cost per kilometre. There is no account and nothing is uploaded, so your trips, fill-ups and readings stay on your phone."
     ],
     "features": [
       "Live speed, RPM, coolant, intake air and engine load from an ELM327 Bluetooth scanner",
+      "Build your own dashboard pages from dials, numbers, bars and graphs, each with your own warning limits",
       "Check-engine codes explained in plain English, with common causes",
+      "Warnings for the check-engine light, battery voltage and overheating, even while you use Maps",
       "Every drive recorded automatically, even with the screen off",
       "A safe and an eco driving score for every day and month",
       "Real mileage and cost per kilometre from the fill-ups you log",
       "A small speed bubble that floats over your maps and other apps",
       "Opens by itself when your phone connects to your car stereo",
+      "One-tap Connect on the dashboard, and it keeps looking for your scanner while the app is open",
       "Light and dark themes, or just follow your phone",
       "No account, no cloud: everything stays on your phone"
     ],
@@ -511,7 +514,7 @@
       "Bluetooth Classic"
     ],
     "privacy": {
-      "effectiveDate": "December 12, 2026",
+      "effectiveDate": "December 23, 2026",
       "collectsPersonalData": false,
       "dataCollected": [],
       "storedOnDevice": [
@@ -525,7 +528,7 @@
         },
         {
           "type": "Settings",
-          "purpose": "Your choices, such as fuel type, tank size and theme, and the name and Bluetooth address of your scanner and of the car stereo you pick for auto start, so Gearwise can reconnect to them."
+          "purpose": "Your choices, such as fuel type, tank size and theme, the Dashboard pages you build, and the name and Bluetooth address of your scanner and of the car stereo you pick for auto start, so Gearwise can reconnect to them."
         }
       ],
       "permissions": [
@@ -539,7 +542,7 @@
         },
         {
           "name": "Notifications",
-          "reason": "Used for the ongoing notification Android requires while Gearwise reads your scanner in the background. It shows whether the scanner is connected or a trip is recording."
+          "reason": "Used for the ongoing notification Android requires while Gearwise reads your scanner in the background, which shows whether the scanner is connected or a trip is recording, and for car warnings (overheating, the check-engine light, or battery voltage out of range) while you are using another app."
         },
         {
           "name": "Display over other apps",
@@ -548,6 +551,10 @@
         {
           "name": "Foreground service and keep awake",
           "reason": "Keep the connection to your scanner running while the screen is off or you use another app, so a drive is recorded in full."
+        },
+        {
+          "name": "Vibration",
+          "reason": "Used only if you turn on \"Vibrate at red\" for a reading on your Dashboard, to give one short buzz when that reading crosses its red limit."
         },
         {
           "name": "Internet",

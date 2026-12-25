@@ -2,6 +2,8 @@ import { personalDetails, experience } from "../data/profile";
 import { androidApps } from "../data/androidApps";
 import { hobbyApps } from "../data/hobbyApps";
 import { scrollToSection } from "../lib/sectionNav";
+import { useReveal } from "../hooks/useReveal";
+import { useStage } from "./stage";
 
 const current = experience[0];
 const live = androidApps.filter((a) => a.playStoreUrl).length;
@@ -18,20 +20,27 @@ const delay = (s: string) => ({ animationDelay: s });
 
 export default function Hero() {
   const [first, ...rest] = personalDetails.name.split(" ");
+  const { launch } = useStage();
+  const rows = useReveal<HTMLDListElement>();
 
   return (
     <section id="home" className="flex min-h-[88vh] scroll-mt-16 flex-col justify-center pb-12 pt-32 lg:pt-28">
       <p className="label rise">
         {personalDetails.tagline} / {personalDetails.address}
       </p>
-      <h1
-        className="rise mt-5 font-display text-[clamp(3.4rem,9vw,7rem)] font-extrabold leading-[0.92] text-surface-50"
-        style={delay("0.08s")}
-      >
-        {first}
-        <br />
-        {rest.join(" ")}
-        <span className="text-accent">.</span>
+      <h1 className="mt-5 font-display text-[clamp(3.4rem,9vw,7rem)] font-extrabold leading-[0.92] text-surface-50">
+        <span className="unmask">
+          <span style={delay("0.05s")}>{first}</span>
+        </span>{" "}
+        <span className="unmask">
+          <span style={delay("0.14s")}>
+            {rest.join(" ")}
+            {/* Wears the open app's colour, and lands again with every launch. */}
+            <span key={launch.id} className="full-stop text-accent" style={launch.id ? undefined : delay("0.6s")}>
+              .
+            </span>
+          </span>
+        </span>
       </h1>
       <p className="rise mt-7 max-w-lg text-lg leading-relaxed text-surface-100/75" style={delay("0.2s")}>
         I build enterprise web apps by day and publish my own Android apps on the side. The phone shows what I have
@@ -59,9 +68,9 @@ export default function Hero() {
           Get in touch
         </a>
       </div>
-      <dl className="rise mt-12 max-w-lg border-t border-surface-50/10" style={delay("0.4s")}>
+      <dl ref={rows} className="ruled mt-12 max-w-lg [--after:0.4s]">
         {ledger.map(([k, v]) => (
-          <div key={k} className="grid grid-cols-[5rem_1fr] gap-4 border-b border-surface-50/10 py-3">
+          <div key={k} className="grid grid-cols-[5rem_1fr] gap-4 py-3">
             <dt className="label !text-[0.66rem] !text-surface-100/55">{k}</dt>
             <dd className="text-sm leading-snug text-surface-50">{v}</dd>
           </div>

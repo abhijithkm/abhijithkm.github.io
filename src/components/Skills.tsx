@@ -1,5 +1,6 @@
 import SectionWrapper from "./SectionWrapper";
 import { skills } from "../data/profile";
+import { useReveal } from "../hooks/useReveal";
 
 // Group in the order categories first appear in the data.
 const groups = skills.reduce<Record<string, typeof skills>>((acc, s) => {
@@ -8,6 +9,8 @@ const groups = skills.reduce<Record<string, typeof skills>>((acc, s) => {
 }, {});
 
 export default function Skills() {
+  const list = useReveal<HTMLDListElement>();
+
   return (
     <SectionWrapper
       id="skills"
@@ -15,9 +18,9 @@ export default function Skills() {
       title="What I work with"
       subtitle="What I use at work and in my own projects. Bold means I reach for it first."
     >
-      <dl className="border-t border-surface-50/10">
+      <dl ref={list} className="ruled">
         {Object.entries(groups).map(([category, items]) => (
-          <div key={category} className="grid gap-2 border-b border-surface-50/10 py-5 sm:grid-cols-[7rem_1fr] sm:gap-6">
+          <div key={category} className="grid gap-2 py-5 sm:grid-cols-[7rem_1fr] sm:gap-6">
             <dt className="label pt-1 !text-[0.68rem]">{category}</dt>
             <dd>
               <ul className="flex flex-wrap gap-x-5 gap-y-2">

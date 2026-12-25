@@ -12,6 +12,9 @@
   --font-display: "Schibsted Grotesk Variable", "Instrument Sans", ui-sans-serif, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
+  /* House easing, also EASE_OUT in lib/motion.ts */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
   --color-primary-50: #f1f7ec;
   --color-primary-100: #e0eed6;
   --color-primary-200: #c6e0b4;
@@ -50,12 +53,20 @@
 
 :root {
   --accent: #2f6bff;
+}
+
+/* Worked out wherever --accent is set: on :root alone, everything below would
+   inherit the finished blue and never follow the app. */
+:root,
+[style*="--accent"] {
   --accent-ink: color-mix(in oklab, var(--accent), #0f1b2d 52%);
   --accent-soft: color-mix(in oklab, var(--accent), white 88%);
 }
 
+/* In steps, because every change of --accent restyles the whole page: twelve
+   are enough to look continuous and cost a third of one per frame. */
 .stage-root {
-  transition: --accent 0.7s ease;
+  transition: --accent 0.6s steps(12);
 }
 
 @layer base {
@@ -64,8 +75,13 @@
     scrollbar-color: var(--color-surface-700) transparent;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   html {
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -145,7 +161,112 @@
   }
 }
 
-/* One orchestrated page-load rise; each element sets --d for its delay. */
+/* ─── Motion ────────────────────────────────────────────────────────
+ * The phone runs the page (components/stage.tsx); everything here is the
+ * quiet part around it. All movement sits inside a no-preference query, so
+ * with reduced motion on, content is simply there.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* One orchestrated page-load rise; elements set animation-delay. */
+  .rise {
+    animation: rise 0.8s var(--ease-out-soft) both;
+  }
+
+  /* The name rises out of its own line. */
+  .unmask > span {
+    animation: unmask 0.9s var(--ease-out-soft) both;
+  }
+
+  .full-stop {
+    animation: land 0.6s var(--ease-out-soft) both;
+  }
+
+  .caption-in {
+    animation: rise 0.45s var(--ease-out-soft) both;
+  }
+
+  .shot-timer {
+    animation: fill linear both;
+    transform-origin: left;
+  }
+
+  /* useReveal sets data-in on each child as it reaches the screen. */
+  .reveal > * {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s var(--ease-out-soft),
+      transform 0.6s var(--ease-out-soft);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+
+  .reveal > [data-in] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Ruled lists: the line is drawn across while the row comes up under it.
+     Not a clip-path wipe: Chrome lets no click through until one has ended. */
+  .ruled > *,
+  .ruled > *::before,
+  .ruled > :last-child::after {
+    transition-duration: 0.7s;
+    transition-timing-function: var(--ease-out-soft);
+    transition-delay: calc(var(--after, 0s) + var(--i, 0) * 50ms);
+  }
+
+  .ruled > * {
+    opacity: 0;
+    transition-property: opacity;
+  }
+
+  .ruled > *::before,
+  .ruled > :last-child::after {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition-property: transform;
+  }
+
+  .ruled > [data-in] {
+    opacity: 1;
+  }
+
+  .ruled > [data-in]::before,
+  .ruled > [data-in]:last-child::after {
+    transform: none;
+  }
+
+  /* The trail: a stop is a small dot until the line gets there. */
+  .trail-dot {
+    scale: 0.4;
+    transition: scale 0.45s var(--ease-out-soft);
+  }
+
+  [data-in] > .trail-dot {
+    scale: 1;
+  }
+
+  [data-in] > .trail-now::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--accent);
+    animation: ping 1.6s ease-out 0.3s 3 both;
+  }
+}
+
+@media print {
+  .reveal > *,
+  .ruled > *,
+  .ruled > *::before,
+  .ruled > *::after {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -153,15 +274,89 @@
   }
 }
 
-.rise {
-  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--d, 0s);
+@keyframes unmask {
+  from {
+    transform: translateY(135%); /* clear of the mask, padding included */
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rise {
-    animation: none;
+@keyframes land {
+  from {
+    transform: translateY(-0.35em) scale(0);
   }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes ping {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.6);
+  }
+}
+
+/* The padding leaves room for the tail of the j; the margin takes it back. */
+.unmask {
+  display: block;
+  overflow: hidden;
+  padding: 0.1em 0.05em 0.25em;
+  margin: -0.1em -0.05em -0.25em;
+}
+
+.unmask > span {
+  display: block;
+}
+
+.full-stop {
+  display: inline-block;
+  transform-origin: 50% 80%;
+}
+
+.trail-dot {
+  translate: -50%;
+}
+
+/* Hairlines between ledger rows, one per row so each can be drawn in turn. */
+.ruled > * {
+  position: relative;
+}
+
+.ruled > *::before,
+.ruled > :last-child::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 1px;
+  background: rgb(15 27 45 / 0.1);
+}
+
+.ruled > :last-child::after {
+  inset: auto 0 0;
+}
+
+/* The app picker fades out at both ends to show there is more to scroll. */
+.app-picker {
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+}
+
+/* The app icon travelling between pages (components/apps/AppLink.tsx). */
+::view-transition-group(app-icon) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-out-soft);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
 }
 
 /* Light-ground shimmer for AppImage (overrides the dark-ground sweep above). */

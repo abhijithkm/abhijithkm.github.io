@@ -42,6 +42,14 @@ export function useScrollSpy(
       return;
     }
 
+    // At the very bottom the last section wins: it is usually too short for
+    // its top edge to ever reach the navbar.
+    const page = document.documentElement;
+    if (window.scrollY + window.innerHeight >= page.scrollHeight - 2) {
+      setActive(sectionIds[sectionIds.length - 1]);
+      return;
+    }
+
     // Strategy: find the section whose top is closest to the navbar bottom
     // but still on-screen (top <= navbarOffset + small buffer)
     let bestId = "";

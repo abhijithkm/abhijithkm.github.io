@@ -5,13 +5,11 @@
 // address bar in sync with that scroll, so every section is linkable
 // (abhijithkm.space/#skills) and the back button walks the sections.
 
+import { prefersReducedMotion } from "./motion";
+
 /** Accepts "#skills" or "skills" and returns "skills". */
 export function sectionId(href: string): string {
   return href.startsWith("#") ? href.slice(1) : href;
-}
-
-function prefersReducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 /**
@@ -35,7 +33,8 @@ export function scrollToSection(
   if (!el) return false;
 
   el.scrollIntoView({
-    behavior: smooth && !prefersReducedMotion() ? "smooth" : "auto",
+    // "auto" would fall back to the smooth scrolling set in index.css.
+    behavior: smooth && !prefersReducedMotion() ? "smooth" : "instant",
   });
 
   if (updateHash) {
@@ -68,9 +67,9 @@ export function syncHashToSection(href: string): void {
 /**
  * Scroll to `id` once it exists in the DOM.
  *
- * Home's sections are lazy-loaded, so a deep link can land before the
- * target has mounted. Polls on animation frames and gives up after
- * `timeoutMs`. Returns a cleanup function.
+ * A deep link can be read before the target has mounted, so this polls on
+ * animation frames and gives up after `timeoutMs`. Returns a cleanup
+ * function.
  */
 export function scrollToSectionWhenReady(
   href: string,

@@ -3,9 +3,12 @@ import AppPageLayout from "../../components/apps/AppPageLayout";
 import AndroidAppCard from "../../components/apps/AndroidAppCard";
 import { androidApps } from "../../data/androidApps";
 import { usePageMeta } from "../../hooks/usePageMeta";
+import { useReveal } from "../../hooks/useReveal";
 import { personalDetails } from "../../data/profile";
 
 export default function AppsIndex() {
+  const list = useReveal<HTMLDivElement>();
+
   usePageMeta({
     title: `Android Apps — ${personalDetails.name}`,
     description:
@@ -16,7 +19,7 @@ export default function AppsIndex() {
   return (
     <AppPageLayout>
       <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 md:py-20">
-        <header className="rise mb-10">
+        <header className="mb-10">
           <p className="label">Android apps</p>
           <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-surface-50 sm:text-5xl">
             Built, shipped, published.
@@ -28,9 +31,9 @@ export default function AppsIndex() {
         </header>
 
         {androidApps.length > 0 ? (
-          <div className="divide-y divide-surface-50/10 border-y border-surface-50/10">
-            {androidApps.map((app, i) => (
-              <AndroidAppCard key={app.slug} app={app} i={i} />
+          <div ref={list} className="ruled">
+            {androidApps.map((app) => (
+              <AndroidAppCard key={app.slug} app={app} />
             ))}
           </div>
         ) : (

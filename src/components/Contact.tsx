@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
 import { personalDetails, socialLinks } from "../data/profile";
+import { useReveal } from "../hooks/useReveal";
 
 const links = [
   { label: "GitHub", href: socialLinks.github },
@@ -9,6 +10,8 @@ const links = [
 ];
 
 export default function Contact() {
+  const list = useReveal<HTMLUListElement>();
+
   return (
     <SectionWrapper id="contact" eyebrow="Contact" title="Have something to build?">
       <p className="max-w-lg text-lg leading-relaxed text-surface-100/75">
@@ -21,7 +24,7 @@ export default function Contact() {
       >
         {personalDetails.email}
       </a>
-      <ul className="mt-10 max-w-sm divide-y divide-surface-50/10 border-y border-surface-50/10">
+      <ul ref={list} className="ruled mt-10 max-w-sm">
         {links.map((l) => (
           <li key={l.label}>
             <a

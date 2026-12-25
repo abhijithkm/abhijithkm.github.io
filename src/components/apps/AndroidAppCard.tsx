@@ -1,22 +1,13 @@
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import type { AndroidApp } from "../../data/androidApps";
-import { isAutomated } from "../../lib/motion";
 import AppImage from "./AppImage";
+import AppLink from "./AppLink";
 
-export default function AndroidAppCard({ app, i }: { app: AndroidApp; i: number }) {
+export default function AndroidAppCard({ app }: { app: AndroidApp }) {
   return (
-    <motion.div
-      initial={isAutomated ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.5, delay: 0.05 * i }}
-      style={{ "--accent": app.accent ?? "#2f6bff" } as CSSProperties}
-      className="group"
-    >
-      <Link
+    <div data-app style={{ "--accent": app.accent ?? "#2f6bff" } as CSSProperties} className="group">
+      <AppLink
         to={`/apps/${app.slug}`}
         className="grid gap-5 py-7 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8"
         aria-label={`View details for ${app.name}`}
@@ -73,7 +64,7 @@ export default function AndroidAppCard({ app, i }: { app: AndroidApp; i: number 
             ))}
           </div>
         )}
-      </Link>
-    </motion.div>
+      </AppLink>
+    </div>
   );
 }

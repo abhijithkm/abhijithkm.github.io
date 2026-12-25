@@ -1,6 +1,6 @@
 # Project status: abhijithkm.github.io
 
-Last updated: Dec 20, 2026 (Gearwise live on Google Play). This file is the handoff: read it first when continuing on another machine or in a new chat.
+Last updated: Dec 25, 2026 (animations built on `feature/phone-motion`, not merged). This file is the handoff: read it first when continuing on another machine or in a new chat.
 
 ## What this is
 
@@ -46,6 +46,23 @@ Not in one file:
 - Home sections are ruled lists, not card grids. The career trail (study, work, shipped apps, oldest first) is kept.
 - Skills section was refreshed from a scan of the owner's project folders (Mobile, Testing and Desktop groups added). Levels on new entries are guesses and may need adjusting.
 
+## Motion (branch `feature/phone-motion`, not merged, not live)
+
+One idea: the phone runs the page. Apps launch on it the way they do on Android, and everything else is quiet support. With reduced motion on, content is simply there.
+
+- `src/components/stage.tsx`: the app window opens from the place it was picked, a splash stays until the first screenshot is ready, screenshots slide and can be swiped, a dot timer has a pause button. The timer stops off screen and while the pointer or keyboard focus is on the phone.
+- `src/hooks/useReveal.ts` plus the Motion section of `src/index.css`: children of `.reveal` and `.ruled` appear as they reach the screen. Children are watched one by one; a threshold on a whole section never fires on short screens.
+- `src/components/apps/AppLink.tsx` and `src/lib/viewTransition.ts`: the app icon travels to the app page (View Transitions API; a plain link elsewhere).
+- `src/components/Experience.tsx`: the trail line is drawn by scrolling.
+- `src/lib/motion.ts`: `skipEntrance()` turns entrances off for prerendered pages and automated browsers, so the prerendered HTML is never half faded. Tests must override `navigator.webdriver` to see the motion.
+
+Things that bit:
+
+- Do not reveal rows with `clip-path`: Chrome lets no click through until the animation ends.
+- Do not animate `height: auto` with framer-motion while scrolling: it restores the scroll position. The mobile menu uses CSS grid rows.
+- Every change of `--accent` restyles the whole page, so it changes in 12 steps, not every frame.
+- Pages and home sections are imported statically. Lazy ones left the hero and nav links dead until they arrived, and replaced prerendered pages with a spinner.
+
 ## Current status
 
 Design A is merged to `dev` (PR #2, Nov 10, 2026) and live. The deploy workflow for `42e1da4` finished successfully.
@@ -60,7 +77,10 @@ Known quirk: if one script chunk fails to load (seen once as a network error), t
 
 ## What's left
 
+0. Motion branch: owner to look at it, then merge to `dev` (that deploys it). Not tested in Safari, Firefox or on a real phone.
 1. Owner decisions:
+   - Fuel Tracker's Google Play link returns 404, and it is still counted in "8 live on Google Play". Republish it or set its `playStoreUrl` to null.
+   - `public/apps/MyWorkDay/` is still live: its GitHub button is a 404 and its privacy page shows a different contact address from the other apps.
    - Confirm the current-employer line in `profile.ts` (it may be out of date; the hero repeats it).
    - Rename the "C# / .NET 8" skill (the work spans several .NET versions)?
    - Give Motora its own `accent` colour in `androidApps.json`.
@@ -70,7 +90,16 @@ Known quirk: if one script chunk fails to load (seen once as a network error), t
 3. Use the `abhijithkm.space` privacy URLs in Play Console (the github.io ones add a 301 before the 200).
 4. Add `robots.txt` and a sitemap (both return 404 today).
 5. Decide what to do with the unused design branches (keep, push `feature/logbook` and `feature/datasheet`, or delete).
-6. Optional: add more projects to the Projects list (needs a live URL and an image per entry). The owner is also considering making some repos public; that review lives outside this repo.
+6. Found in the Dec 2026 audit, not fixed:
+   - Command palette: "Project" results do nothing (there is no `#projects` section), and the arrow keys move the selection out of view.
+   - Lightbox and palette: keyboard focus is not moved in, kept in or returned, and the page scrolls behind them.
+   - Text contrast below 4.5:1: inactive nav links, dates, footer, experience text.
+   - Shift+Tab can hide the focused row under the header (`scroll-padding-top` would fix it), and there is no skip link.
+   - Canonical and share URLs still use `abhijithkm.github.io` (`src/hooks/usePageMeta.ts`, `index.html`).
+   - Fuel Tracker's four screenshots are PNGs of 1.6 to 1.8 MB each; convert them to JPG.
+   - `/apps` pages scroll sideways below 355px, and project descriptions are cut off on phones.
+   - Unused: `src/hooks/useScrollReveal.ts`, `react-intersection-observer`, the `three` packages, Bricolage Grotesque and `@fontsource/jetbrains-mono`.
+7. Optional: add more projects to the Projects list (needs a live URL and an image per entry). The owner is also considering making some repos public; that review lives outside this repo.
 
 ## Running it locally
 
@@ -93,3 +122,4 @@ Known quirk: if one script chunk fails to load (seen once as a network error), t
 - Nov 11, 2026: Motora went live on Google Play; set its `playStoreUrl` in `androidApps.json`. Added Price Calculator, PregApp and Panam (all by Envisage Systems Inc on Play) with their icons and screenshots from the Play listings, so the site now shows 7 live apps. Fixed the stray empty segment in the apps list meta line when `releaseYear` is missing.
 - Dec 12, 2026: added Gearwise (OBD2 car app, `space.abhijithkm.gearwise`, not on Play yet so `playStoreUrl` is null) on branch `feature/gearwise`, with its icon and 6 framed Play screenshots. Its privacy policy was written from the app's source: no network requests, backup off, location only while a trip records. Added an optional `privacy.storedOnDevice` list to the schema; when set, the policy lists what stays on the device instead of saying the app stores nothing. Play privacy URL: `https://abhijithkm.space/apps/gearwise/privacy/`. Set `playStoreUrl` once the listing is live.
 - Dec 20, 2026: Gearwise went live on Google Play; set its `playStoreUrl` in `androidApps.json` on branch `feature/gearwise-live`, so the site now shows 8 live apps.
+- Dec 23 to 25, 2026: audited the live site and built the animations on branch `feature/phone-motion`, with fixes for what the audit found in the same code: sideways overflow that pushed the menu button off phone screens, section links and Back landing at the top, sections staying invisible on short screens, hero and nav links dead while loading, app icons hidden under the nav on laptops, prerendered pages blanking, and Shopping List wrongly listed as on Google Play.

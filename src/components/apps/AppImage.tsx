@@ -82,6 +82,7 @@ export default function AppImage({
       <img
         src={src}
         alt={alt}
+        data-app-icon={variant === "icon" ? "" : undefined}
         loading={loading}
         decoding="async"
         // A cached image can finish before React attaches onLoad — check
@@ -100,7 +101,8 @@ export default function AppImage({
         onLoad={() => setState({ src, status: "loaded" })}
         onError={() => setState({ src, status: "failed" })}
         className={`relative ${className ?? ""} ${
-          isLoading ? `${boxClassName ?? ""} bg-transparent` : "app-image-fade-in"
+          // Icons travel between pages (AppLink), and a fade would make them blink.
+          isLoading ? `${boxClassName ?? ""} bg-transparent` : variant === "icon" ? "" : "app-image-fade-in"
         }`}
       />
     </span>

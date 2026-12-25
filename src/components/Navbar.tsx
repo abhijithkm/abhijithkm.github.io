@@ -1,10 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import clsx from "clsx";
 import { navLinks, allSectionIds, sectionToNav, personalDetails } from "../data/profile";
 import { androidApps } from "../data/androidApps";
 import { useScrollSpy } from "../hooks/useScrollSpy";
 import { scrollToSection, syncHashToSection } from "../lib/sectionNav";
+import { EASE_OUT } from "../lib/motion";
 import { CommandPaletteHint } from "./search/CommandPalette";
 
 const NAVBAR_HEIGHT = 72;
@@ -31,9 +33,12 @@ export default function Navbar() {
   }, []);
 
   // Keep the address bar on the section being read (replace, not push) so the
-  // back button from an app page lands on the section you left from.
+  // back button from an app page lands on the section you left from. Until the
+  // page has moved off its top, the address may name a section still loading.
+  const moved = useRef(false);
   useEffect(() => {
-    syncHashToSection(rawActive);
+    if (rawActive !== "home") moved.current = true;
+    if (moved.current) syncHashToSection(rawActive);
   }, [rawActive]);
 
   const go = (href: string) => {
@@ -42,7 +47,8 @@ export default function Navbar() {
   };
 
   return (
-    <nav
+    <motion.nav
+      layoutRoot
       className={clsx(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
         scrolled || mobileOpen
@@ -67,7 +73,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-8 lg:flex">
           {visibleNavLinks.map((link) => {
             const active = activeNav === link.href.slice(1);
             return (
@@ -85,12 +91,13 @@ export default function Navbar() {
                   )}
                 >
                   {link.label}
-                  <span
-                    className={clsx(
-                      "absolute inset-x-0 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-300",
-                      active ? "scale-x-100" : "scale-x-0"
-                    )}
-                  />
+                  {active && (
+                    <motion.span
+                      layoutId="nav-underline"
+                      className="absolute inset-x-0 -bottom-0.5 h-px bg-accent"
+                      transition={{ duration: 0.35, ease: EASE_OUT }}
+                    />
+                  )}
                 </a>
               </li>
             );
@@ -109,7 +116,7 @@ export default function Navbar() {
           </a>
           <button
             type="button"
-            className="rounded-lg p-2 text-surface-100/70 md:hidden"
+            className="rounded-lg p-2 text-surface-100/70 lg:hidden"
             onClick={() => setMobileOpen((o) => !o)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
@@ -119,27 +126,37 @@ export default function Navbar() {
         </div>
       </div>
 
-      {mobileOpen && (
-        <ul className="border-t border-surface-50/10 px-6 pb-5 pt-2 md:hidden">
-          {[...visibleNavLinks, { label: "Resume", href: personalDetails.resumeUrl }].map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                {...(link.href.startsWith("#") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                onClick={(e) => {
-                  if (link.href.startsWith("#")) {
-                    e.preventDefault();
-                    go(link.href);
-                  }
-                }}
-                className="block border-b border-surface-50/10 py-3.5 font-display text-xl font-bold text-surface-50"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-    </nav>
+      {/* Opened with CSS alone: framer restores the scroll position when it
+          measures an auto height, which would cancel the scroll go() starts. */}
+      <div
+        inert={!mobileOpen}
+        className={clsx(
+          "grid transition-[grid-template-rows,opacity] duration-300 ease-out-soft motion-reduce:transition-none lg:hidden",
+          mobileOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr] opacity-0"
+        )}
+      >
+        <div className="max-h-[calc(100dvh-72px)] min-h-0 overflow-y-auto overscroll-contain">
+          <ul className="border-t border-surface-50/10 px-6 pb-5 pt-2">
+            {[...visibleNavLinks, { label: "Resume", href: personalDetails.resumeUrl }].map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  {...(link.href.startsWith("#") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                  onClick={(e) => {
+                    if (link.href.startsWith("#")) {
+                      e.preventDefault();
+                      go(link.href);
+                    }
+                  }}
+                  className="block border-b border-surface-50/10 py-3.5 font-display text-xl font-bold text-surface-50"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </motion.nav>
   );
 }

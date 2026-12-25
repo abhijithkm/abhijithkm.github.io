@@ -1,34 +1,31 @@
-import { lazy, Suspense, useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "./context/ThemeContext";
+import { reportPageShown } from "./lib/viewTransition";
+// Not lazy: the /apps pages arrive as finished HTML (scripts/prerender.js), and
+// waiting for a chunk would replace that with a spinner.
 import Home from "./pages/Home";
-
-const AppsIndex = lazy(() => import("./pages/apps/AppsIndex"));
-const AppDetail = lazy(() => import("./pages/apps/AppDetail"));
-const AppPrivacy = lazy(() => import("./pages/apps/AppPrivacy"));
-const NotFound = lazy(() => import("./pages/NotFound"));
+import AppsIndex from "./pages/apps/AppsIndex";
+import AppDetail from "./pages/apps/AppDetail";
+import AppPrivacy from "./pages/apps/AppPrivacy";
+import NotFound from "./pages/NotFound";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => {
+  // Before paint, so a view transition captures the new page at its top.
+  useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
+    reportPageShown();
   }, [pathname]);
   return null;
-}
-
-function PageFallback() {
-  return (
-    <div className="flex min-h-screen items-center justify-center">
-      <div className="h-6 w-6 animate-spin rounded-full border-2 border-surface-50/15 border-t-accent-ink" />
-    </div>
-  );
 }
 
 export default function App() {
   return (
     <ThemeProvider>
-      <ScrollToTop />
-      <Suspense fallback={<PageFallback />}>
+      {/* With reduced motion on, framer keeps fades and drops movement. */}
+      <MotionConfig reducedMotion="user">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/apps" element={<AppsIndex />} />
@@ -36,7 +33,9 @@ export default function App() {
           <Route path="/apps/:slug/privacy" element={<AppPrivacy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </Suspense>
+        {/* Last: scrolling forces a layout, and the page must be ready for it. */}
+        <ScrollToTop />
+      </MotionConfig>
     </ThemeProvider>
   );
 }

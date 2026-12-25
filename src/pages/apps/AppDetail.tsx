@@ -19,7 +19,6 @@ import {
 } from "../../data/androidApps";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { personalDetails } from "../../data/profile";
-import { isAutomated } from "../../lib/motion";
 
 function Lightbox({
   app,
@@ -59,7 +58,7 @@ function Lightbox({
       <button
         onClick={onClose}
         aria-label="Close"
-        className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-surface-50/15 bg-surface-900 text-surface-50 shadow-sm transition-colors hover:bg-surface-800"
+        className="absolute right-5 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-surface-50/15 bg-surface-900 text-surface-50 shadow-sm transition-colors hover:bg-surface-800"
       >
         <X size={18} />
       </button>
@@ -72,7 +71,7 @@ function Lightbox({
               onNavigate((index - 1 + app.screenshots.length) % app.screenshots.length);
             }}
             aria-label="Previous screenshot"
-            className="absolute left-4 flex h-10 w-10 items-center justify-center rounded-full border border-surface-50/15 bg-surface-900 text-surface-50 shadow-sm transition-colors hover:bg-surface-800 md:left-8"
+            className="absolute left-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-surface-50/15 bg-surface-900 text-surface-50 shadow-sm transition-colors hover:bg-surface-800 md:left-8"
           >
             <ChevronLeft size={18} />
           </button>
@@ -82,7 +81,7 @@ function Lightbox({
               onNavigate((index + 1) % app.screenshots.length);
             }}
             aria-label="Next screenshot"
-            className="absolute right-4 flex h-10 w-10 items-center justify-center rounded-full border border-surface-50/15 bg-surface-900 text-surface-50 shadow-sm transition-colors hover:bg-surface-800 md:right-8"
+            className="absolute right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-surface-50/15 bg-surface-900 text-surface-50 shadow-sm transition-colors hover:bg-surface-800 md:right-8"
           >
             <ChevronRight size={18} />
           </button>
@@ -157,19 +156,15 @@ export default function AppDetail() {
         style={{ "--accent": app.accent ?? "#2f6bff" } as CSSProperties}
       >
         {/* Header */}
-        <motion.div
-          initial={isAutomated ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col gap-6 sm:flex-row sm:items-start"
-        >
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+          {/* AppLink sends the icon here from the page it was opened on. */}
           <AppImage
             src={app.icon}
             alt={`${app.name} icon`}
             variant="icon"
             loading="eager"
             boxClassName="h-20 w-20 shrink-0 rounded-2xl md:h-24 md:w-24"
-            className="h-20 w-20 shrink-0 rounded-2xl border border-surface-50/10 bg-surface-50/[0.04] object-cover md:h-24 md:w-24"
+            className="h-20 w-20 shrink-0 rounded-2xl border border-surface-50/10 bg-surface-50/[0.04] object-cover [view-transition-name:app-icon] md:h-24 md:w-24"
           />
           <div className="min-w-0 flex-1">
             <p className="label">
@@ -213,7 +208,7 @@ export default function AppDetail() {
               </Link>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Screenshots */}
         {app.screenshots.length > 0 && (

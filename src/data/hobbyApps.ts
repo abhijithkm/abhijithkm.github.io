@@ -1,5 +1,14 @@
 export const hobbyApps = [
   {
+    name: "Download Manager",
+    description: "Fast downloads, video capture and torrents. Free for Windows.",
+    url: "https://abhijithkm.space/new-download-manager/",
+    image: "/projects/hobby/download-manager.png",
+    category: "Windows App",
+    tags: ["Electron", "React", "TypeScript", "Windows"],
+    featured: false,
+  },
+  {
     name: "Schema Visualizer",
     description: "Tool for visualizing database schemas and relationships.",
     url: "https://schema.abhijithkm.space",

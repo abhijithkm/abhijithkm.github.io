@@ -7,6 +7,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUTPUT_DIR = resolve(__dirname, "../public/projects/hobby");
 
 const apps = [
+  { name: "download-manager", url: "https://abhijithkm.space/new-download-manager/" },
   { name: "schema-visualizer", url: "https://schema.abhijithkm.space" },
   { name: "capture", url: "https://capture.abhijithkm.space" },
   { name: "cardamom-app", url: "https://cardamom-app.abhijithkm.space" },

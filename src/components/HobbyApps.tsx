@@ -9,9 +9,9 @@ export default function HobbyApps() {
   return (
     <SectionWrapper
       id="hobby-apps"
-      eyebrow={`Web / ${hobbyApps.length} projects`}
+      eyebrow={`Web and desktop / ${hobbyApps.length} projects`}
       title="Projects"
-      subtitle="Small web tools, each running on its own address. Most started as something I needed."
+      subtitle="Small web tools, each running on its own address, and a Windows app. Most started as something I needed."
     >
       <ul ref={list} className="ruled">
         {hobbyApps.map((app) => (

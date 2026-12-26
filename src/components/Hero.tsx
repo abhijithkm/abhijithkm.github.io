@@ -12,7 +12,7 @@ const live = androidApps.filter((a) => a.playStoreUrl).length;
 const ledger: [string, string][] = [
   ["Now", `${personalDetails.tagline} at ${current.name}`],
   ["Stack", "React, .NET 8, SQL Server, AWS"],
-  ["Shipped", `${live} Android apps on Google Play, ${hobbyApps.length} web projects`],
+  ["Shipped", `${live} Android apps on Google Play, ${hobbyApps.length} web and desktop projects`],
   ["Since", String(personalDetails.careerStartYear)],
 ];
 

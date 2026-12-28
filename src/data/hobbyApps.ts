@@ -2,7 +2,7 @@ export const hobbyApps = [
   {
     name: "Otter Download Manager",
     description: "Fast downloads, video capture and torrents. Free for Windows.",
-    url: "https://abhijithkm.space/new-download-manager/",
+    url: "https://abhijithkm.space/otter-download-manager/",
     image: "/projects/hobby/download-manager.png",
     category: "Windows App",
     tags: ["Electron", "React", "TypeScript", "Windows"],

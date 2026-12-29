@@ -615,13 +615,13 @@
       "SQLite"
     ],
     "privacy": {
-      "effectiveDate": "December 22, 2026",
+      "effectiveDate": "December 29, 2026",
       "collectsPersonalData": false,
       "dataCollected": [],
       "storedOnDevice": [
         {
           "type": "Shopping lists and items",
-          "purpose": "The name of each list, and each item's name, optional quantity and whether you have ticked it. Used to show your lists. Kept in a private database on your phone."
+          "purpose": "The name of each list, whether you marked it as priority, and each item's name, optional quantity and whether you have ticked it. Used to show your lists and, for a priority list, its notification. Kept in a private database on your phone."
         },
         {
           "type": "Categories",
@@ -629,6 +629,14 @@
         }
       ],
       "permissions": [
+        {
+          "name": "Notifications (POST_NOTIFICATIONS)",
+          "reason": "Used only for the notification of a list you mark as priority: the list's name, how many items are left and the first few of them. It is made on your phone and is not sent anywhere. Android 13 and later ask you the first time you mark a list. If you say no, the app works as before and the list simply sorts to the top without a notification."
+        },
+        {
+          "name": "Run at startup (RECEIVE_BOOT_COMPLETED)",
+          "reason": "Lets the app show the notification of a priority list again after your phone restarts. It does nothing else."
+        },
         {
           "name": "Internal app permission (added by Android's support library)",
           "reason": "Android's AndroidX library adds one permission named after the app (DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION). Only Shopping List itself can hold it, and it gives no access to your data, your device or the network. The app requests no other permissions, not even internet access."
@@ -639,7 +647,7 @@
       "usesAnalytics": false,
       "accountRequired": false,
       "childDirected": false,
-      "dataDeletionNote": "Everything Shopping List keeps stays in its own private storage on your phone. Android backup is turned off for the app, so none of it is copied to your Google account. You can delete an item by swiping it away, and a list from the Lists screen. To remove everything at once, clear the app's storage in Android settings (Apps › Shopping List › Storage › Clear storage) or uninstall the app. Because nothing is ever uploaded, there is no copy for us to delete."
+      "dataDeletionNote": "Everything Shopping List keeps stays in its own private storage on your phone. Android backup is turned off for the app, so none of it is copied to your Google account. You can delete an item by swiping it away, and a list from the Lists screen. Taking the priority mark off a list removes its notification. To remove everything at once, clear the app's storage in Android settings (Apps › Shopping List › Storage › Clear storage) or uninstall the app. Because nothing is ever uploaded, there is no copy for us to delete."
     }
   }
 ]
